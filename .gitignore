@@ -1,0 +1,16 @@
+node_modules/
+target/
+dist/
+build/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+.idea/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.vite/
+*.zip
+FILE_MANIFEST.txt
