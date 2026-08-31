@@ -16,4 +16,13 @@ public interface FintechAccountService {
     void unfreezeAccount(Long id);
     void closeAccount(Long id);
     BigDecimal getTotalBalance(Long userId);
+
+    long countActive();
+    java.util.List<FintechAccountDto> listActive();
+    FintechAccountDto activate(Long id);
+    FintechAccountDto deactivate(Long id);
+    boolean exists(Long id);
+    java.util.List<FintechAccountDto> createBulk(java.util.List<FintechAccountDto> requests);
+    void softDeleteAll(java.util.List<Long> ids);
+
 }

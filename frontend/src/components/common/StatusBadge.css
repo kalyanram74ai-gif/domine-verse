@@ -1,0 +1,8 @@
+
+.status-badge-v2 { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+.status-green { background: #ecfdf5; color: #059669; }
+.status-yellow { background: #fffbeb; color: #d97706; }
+.status-red { background: #fef2f2; color: #dc2626; }
+.status-blue { background: #eff6ff; color: #2563eb; }
+.status-orange { background: #fff7ed; color: #ea580c; }
+.status-gray { background: #f1f5f9; color: #64748b; }

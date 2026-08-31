@@ -63,4 +63,17 @@ public class UserDto {
                         : Set.of())
                 .build();
     }
+
+    public boolean isActiveRecord() {
+        return Boolean.TRUE.equals(isActive);
+    }
+
+    public String displayLabel() {
+        return id != null ? ("#" + id) : "New";
+    }
+
+    public boolean hasId() {
+        return id != null && id > 0;
+    }
+
 }

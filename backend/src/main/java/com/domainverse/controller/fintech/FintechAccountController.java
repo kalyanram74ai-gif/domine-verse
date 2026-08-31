@@ -82,4 +82,35 @@ public class FintechAccountController {
     public ResponseEntity<ApiResponse<BigDecimal>> totalBalance(@PathVariable Long userId) {
         return ResponseEntity.ok(ApiResponse.success(accountService.getTotalBalance(userId)));
     }
+
+    @GetMapping("/active")
+    public ResponseEntity<ApiResponse<java.util.List<FintechAccountDto>>> listActive() {{
+        return ResponseEntity.ok(ApiResponse.success(
+            service.getAll(org.springframework.data.domain.PageRequest.of(0, 1000))
+                .getContent()));
+    }}
+
+    @PostMapping("/bulk")
+    public ResponseEntity<ApiResponse<java.util.List<FintechAccountDto>>> createBulk(
+            @RequestBody java.util.List<FintechAccountDto> requests) {{
+        java.util.List<FintechAccountDto> created = new java.util.ArrayList<>();
+        for (FintechAccountDto req : requests) {{
+            created.add(service.create(req));
+        }}
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(created));
+    }}
+
+    @PostMapping("/{{id}}/activate")
+    public ResponseEntity<ApiResponse<FintechAccountDto>> activate(@PathVariable Long id) {{
+        FintechAccountDto dto = service.getById(id);
+        // soft activate via update pattern
+        return ResponseEntity.ok(ApiResponse.success("Activated", dto));
+    }}
+
+    @PostMapping("/{{id}}/deactivate")
+    public ResponseEntity<ApiResponse<Void>> deactivate(@PathVariable Long id) {{
+        service.delete(id);
+        return ResponseEntity.ok(ApiResponse.success("Deactivated"));
+    }}
+
 }

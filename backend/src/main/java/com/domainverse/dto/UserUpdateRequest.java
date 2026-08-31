@@ -32,4 +32,28 @@ public class UserUpdateRequest {
     private Boolean isActive;
 
     private Set<String> roleNames;
+
+    @Size(max = 100)
+    private String externalRef;
+
+    @Size(max = 50)
+    private String priority;
+
+    private Long assignedTo;
+
+    private Long createdByUserId;
+
+    @Size(max = 30)
+    private String channel;
+
+    private java.math.BigDecimal secondaryAmount;
+
+    @Size(max = 100)
+    private String tags;
+
+    private Boolean notifyUser;
+
+    @Size(max = 255)
+    private String metadata;
+
 }

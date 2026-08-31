@@ -1,0 +1,7 @@
+
+.search-bar { display: flex; align-items: center; gap: 0; background: white; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; max-width: 420px; width: 100%; }
+.search-bar-icon { margin-left: 0.85rem; color: #94a3b8; font-size: 0.85rem; flex-shrink: 0; }
+.search-bar input { flex: 1; border: none; outline: none; padding: 0.65rem 0.6rem; font-size: 0.875rem; color: #0f172a; background: transparent; min-width: 0; }
+.search-bar-clear { background: none; border: none; color: #94a3b8; cursor: pointer; padding: 0.4rem; display: flex; }
+.search-bar-btn { padding: 0.65rem 1.1rem; background: #3b82f6; color: white; border: none; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.search-bar-btn:hover { background: #2563eb; }

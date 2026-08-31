@@ -43,4 +43,62 @@ public class AuditLogServiceImpl implements AuditLogService {
         Page<AuditLog> page = auditLogRepository.search(search, pageable);
         return PageResponse.from(page);
     }
+
+    @Transactional(readOnly = true)
+    public long countActive() {
+        return repository.countByIsActiveTrue();
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.List<AuditLogDto> listActive() {
+        return repository.findByIsActiveTrue().stream()
+                .map(AuditLogDto::fromEntity)
+                .collect(java.util.stream.Collectors.toList());
+    }
+
+    @Transactional
+    public AuditLogDto activate(Long id) {
+        AuditLog entity = find(id);
+        entity.setIsActive(true);
+        return AuditLogDto.fromEntity(repository.save(entity));
+    }
+
+    @Transactional
+    public AuditLogDto deactivate(Long id) {
+        AuditLog entity = find(id);
+        entity.setIsActive(false);
+        return AuditLogDto.fromEntity(repository.save(entity));
+    }
+
+    @Transactional(readOnly = true)
+    public boolean exists(Long id) {
+        return repository.existsById(id);
+    }
+
+    @Transactional
+    public java.util.List<AuditLogDto> createBulk(java.util.List<AuditLogDto> requests) {
+        java.util.List<AuditLogDto> results = new java.util.ArrayList<>();
+        for (AuditLogDto req : requests) {
+            results.add(create(req));
+        }
+        return results;
+    }
+
+    @Transactional(readOnly = true)
+    public org.springframework.data.domain.Page<AuditLogDto> search(
+            String keyword, org.springframework.data.domain.Pageable pageable) {
+        // Default: return active page; domain-specific search can override
+        return repository.findByIsActiveTrue(pageable).map(AuditLogDto::fromEntity);
+    }
+
+    @Transactional
+    public void softDeleteAll(java.util.List<Long> ids) {
+        for (Long id : ids) {
+            repository.findById(id).ifPresent(e -> {
+                e.setIsActive(false);
+                repository.save(e);
+            });
+        }
+    }
+
 }
